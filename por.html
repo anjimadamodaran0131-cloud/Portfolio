@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ssstyle.css" />
+  
+  <meta name="description" content="Portfolio of Anjima PD — web developer and engineering student." />
+</head>
+
+<body>
+
+<header>
+  <nav class="topnav">
+    <div class="brand">Anjima PD</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="hero">
+    <h1 class="name">ANJIMA PD</h1>
+    <p class="subtitle">Student • Web Developer • Learner</p>
+    <div class="hero-cta">
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+      <a class="btn ghost" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+  <!-- Floating contact button -->
+  <button id="openContactFab" class="contact-fab" aria-label="Contact">✉</button>
+
+<main>
+  <section id="about">
+    <div class="profile">
+      <img class="glow" src="anjimaphoto.jpg" alt="Anjima Photo" />
+    </div>
+    <div class="content">
+      <h2>About Me</h2>
+      <p>
+        Hi! I'm an engineering student who enjoys coding and building simple,
+        user-friendly projects. I love learning new tools and improving every day.
+      </p>
+      <p class="muted">I focus on building accessible, maintainable front-end interfaces and enjoy learning full-stack development.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <span class="skill">HTML &amp; CSS</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">React (learning)</span>
+      <span class="skill">Git &amp; GitHub</span>
+      <span class="skill">Responsive Design</span>
+      <span class="skill">Problem Solving</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>Event Management System</h3>
+      <p>Manages events, registrations, and participants.</p>
+      <button class="projectBtn" data-title="Event Management System" data-desc="Full-stack app for creating and managing events, registrations, and participant lists.">Details</button>
+    </div>
+
+    <div class="project">
+      <h3>QR Server – Smart Kitchen Menu & Live Ordering</h3>
+      <p>Customers scan a QR and place live food orders directly to the kitchen.</p>
+      <button class="projectBtn" data-title="QR Server" data-desc="QR-driven menu and ordering system connecting customers to kitchen staff in real-time.">Details</button>
+    </div>
+
+    <div class="project">
+      <h3>Movie Review Website</h3>
+      <p>Users read reviews and share their own opinions on movies.</p>
+      <button class="projectBtn" data-title="Movie Review Website" data-desc="Community-driven review site with rating and comment features.">Details</button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a id="emailLink" href="mailto:anjima@example.com">anjima@example.com</a></p>
+    <div class="contact-links">
+      <a class="social" href="mailto:anjima@example.com" title="Email">✉ Email</a>
+      <a class="social" href="tel:+1234567890" title="Phone">📞 +1 234 567 890</a>
+      <a class="social" href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn">🔗 LinkedIn</a>
+      <a class="social" href="https://github.com/" target="_blank" rel="noopener" title="GitHub">🐙 GitHub</a>
+    </div>
+    <div class="contact-actions">
+      <button id="copyEmailBtn" class="smallbtn">Copy Email</button>
+      <a href="anjima.vcf" download class="smallbtn">Download vCard</a>
+      <button id="contactBtn">Contact Me</button>
+    </div>
+  </section>
+</main>
+
+<!-- Modal popup for contact -->
+<div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="closeModal" aria-label="Close">×</button>
+    <h2 id="modalTitle">Send a Message</h2>
+    <form id="contactForm">
+      <label>Name</label>
+      <input type="text" name="name" required />
+      <label>Email</label>
+      <input type="email" name="email" required />
+      <label>Message</label>
+      <textarea name="message" rows="4" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<!-- Project details modal -->
+<div id="projectModalOverlay" class="modal-overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <button class="closeProjectModal" aria-label="Close">×</button>
+    <h2 id="projectModalTitle"></h2>
+    <p id="projectModalDesc"></p>
+  </div>
+</div>
+
+<footer>
+  © <span id="2025"></span> — My Portfolio
+</footer>
+
+<script src="port.js"></script>
+<script>
+  
+  (function(){
+    var y = document.getElementById('2025');
+    if(y) y.textContent = new Date().getFullYear();
+  })();
+
+  
+  var copyBtn = document.getElementById('copyEmailBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var el = document.getElementById('emailLink');
+      var text = el ? el.textContent || el.href.replace('mailto:','') : '';
+      navigator.clipboard && navigator.clipboard.writeText(text).then(function(){
+        copyBtn.textContent = 'Copied';
+        setTimeout(()=>copyBtn.textContent = 'Copy Email',1400);
+      });
+    });
+  }
+
+  
+  var fab = document.getElementById('openContactFab');
+  var overlay = document.getElementById('modalOverlay');
+  var close = document.querySelector('.closeModal');
+  if(fab && overlay){
+    fab.addEventListener('click', function(){ overlay.classList.add('active'); overlay.setAttribute('aria-hidden','false'); });
+  }
+  if(close && overlay){
+    close.addEventListener('click', function(){ overlay.classList.remove('active'); overlay.setAttribute('aria-hidden','true'); });
+  }
+
+  
+  document.querySelectorAll('.projectBtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.dataset.title || '';
+      var d = btn.dataset.desc || '';
+      var pm = document.getElementById('projectModalOverlay');
+      var title = document.getElementById('projectModalTitle');
+      var desc = document.getElementById('projectModalDesc');
+      if(title) title.textContent = t;
+      if(desc) desc.textContent = d;
+      if(pm) pm.classList.add('active'); pm.setAttribute('aria-hidden','false');
+    });
+  });
+  var closePm = document.querySelector('.closeProjectModal');
+  var pmOverlay = document.getElementById('projectModalOverlay');
+  if(closePm && pmOverlay){
+    closePm.addEventListener('click', function(){ pmOverlay.classList.remove('active'); pmOverlay.setAttribute('aria-hidden','true'); });
+  }
+</script>
+</body>
+</html>

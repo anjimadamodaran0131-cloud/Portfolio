@@ -1,0 +1,158 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f5f5;
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px;
+  background: #222;
+  color: white;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.07);
+}
+
+.profile {
+  text-align: center;
+}
+
+.profile img {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ddd;
+}
+
+h2 {
+  margin-top: 30px;
+  border-left: 4px solid #444;
+  padding-left: 10px;
+}
+
+.skills span {
+  display: inline-block;
+  padding: 6px 10px;
+  margin: 5px;
+  background: #eee;
+  border-radius: 10px;
+}
+
+#contactBtn {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #1e88e5;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+/* Added professional layout rules */
+:root{
+  --bg: #f5f5f5;
+  --nav: #222;
+  --primary: #1e88e5;
+  --muted: #64748b;
+  --card: #ffffff;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg); color:#1f2937; font-family: Inter, Arial, system-ui, -apple-system, 'Segoe UI', Roboto;}
+
+.topnav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--nav);color:#fff;position:sticky;top:0;z-index:40}
+.topnav .brand{font-weight:700}
+.topnav .navlinks a{color:#fff;margin-left:16px;text-decoration:none;font-weight:600}
+.topnav .navlinks a:hover{opacity:0.9}
+
+.hero{text-align:center;padding:22px 0;background:transparent}
+.hero h1{margin:6px 0 4px;font-weight:700}
+.subtitle{margin:0 0 12px;color:#d1d5db}
+.hero-cta{display:flex;gap:10px;justify-content:center}
+.btn{background:var(--primary);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.12)}
+
+.container, main{max-width:1000px;margin:28px auto;padding:0 18px}
+section{display:flex;gap:24px;align-items:center;padding:36px 0;border-bottom:1px solid #eee}
+.profile{flex:0 0 180px;text-align:center}
+.profile img{width:170px;height:170px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 10px 30px rgba(2,6,23,0.08)}
+.content{flex:1}
+.muted{color:var(--muted);margin-top:8px}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px}
+.skills-grid>div{background:var(--card);padding:10px 12px;border-radius:8px;box-shadow:0 6px 18px rgba(2,6,23,0.04);text-align:center;font-weight:600}
+
+/* New skills chip layout */
+.skills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.skill{background:linear-gradient(90deg, rgba(30,136,229,0.12), rgba(30,136,229,0.06));padding:8px 14px;border-radius:999px;font-weight:600;color:var(--primary);box-shadow:0 8px 20px rgba(11,105,255,0.06);transition:transform .18s ease}
+.skill:hover{transform:translateY(-4px)}
+
+.project{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.05);margin-bottom:16px}
+.project h3{margin:0 0 8px}
+.project p{margin:0 0 12px;color:#475569}
+.projectBtn{background:var(--primary);color:#fff;padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
+
+/* Make projects stack vertically inside the projects section */
+#projects{flex-direction:column;gap:18px}
+#projects .project{width:100%}
+
+/* Ensure the Projects heading aligns to the left */
+#projects h2 {
+  text-align: left;
+  align-self: flex-start;
+  width: 100%;
+  margin-left: 0;
+}
+
+@media (max-width:720px) {
+  #projects h2 { text-align: center; }
+}
+
+/* Glow effect */
+.glow{transition:transform .28s ease,box-shadow .28s ease;border-radius:50%}
+.glow:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(30,136,229,0.18)}
+
+/* Modal styles */
+.modal-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6)}
+.modal-overlay.active{display:flex}
+.modal{background:var(--card);padding:20px;border-radius:12px;width:90%;max-width:520px;box-shadow:0 18px 60px rgba(2,6,23,0.2);position:relative}
+.modal h2{margin-top:0}
+.modal form{display:grid;gap:8px}
+.modal input,.modal textarea{width:100%;padding:8px 10px;border:1px solid #e6e9ee;border-radius:8px}
+.modal button[type="submit"]{background:var(--primary);color:#fff;padding:10px 12px;border-radius:8px;border:none}
+.closeModal,.closeProjectModal{position:absolute;right:10px;top:10px;background:transparent;border:none;font-size:20px;cursor:pointer}
+
+@media(max-width:720px){section{flex-direction:column;text-align:center}.hero-cta{flex-direction:column}}
+
+/* Contact extras */
+.name{font-size:56px;color:#fff;margin:0 0 6px;line-height:1;letter-spacing:0.4px}
+@media (max-width:1024px){
+  .name{font-size:40px}
+}
+@media (max-width:720px){
+  .name{font-size:28px}
+}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.contact-links .social{background:var(--card);padding:8px 12px;border-radius:8px;text-decoration:none;color:#0b1220;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+.contact-actions{display:flex;gap:8px;align-items:center;margin-top:10px}
+.smallbtn{background:transparent;border:1px solid rgba(15,23,36,0.08);padding:8px 10px;border-radius:8px;cursor:pointer}
+.smallbtn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(11,105,255,0.04)}
+
+/* Floating contact button */
+.contact-fab{position:fixed;right:18px;bottom:18px;background:var(--primary);color:#fff;border:none;width:56px;height:56px;border-radius:999px;box-shadow:0 12px 40px rgba(11,105,255,0.24);font-size:22px;cursor:pointer}
+
+.success{background:linear-gradient(90deg,rgba(34,197,94,0.08),rgba(34,197,94,0.04));padding:10px;border-radius:8px;color:#065f46;margin-top:8px}
